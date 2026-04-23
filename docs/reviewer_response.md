@@ -26,7 +26,7 @@ We thank Reviewer 1 for this overall assessment and the four major themes raised
 
 **R1.A2.** *For the scenario where both tests (the GUD and the POC trep/nontrep) are used is there cost savings when the cost of both tests together are less than 40-80% of treatment cost, or just 1 test?*
 
-**Response:** This is an important clarification. In the combined scenario, two tests are deployed across different use cases (the GUD POC test at syndromic presentations and the POC NT diagnostic at screening encounters); they are not applied simultaneously to the same individual. The cost threshold quoted (40–80% of treatment cost) therefore applies per test per use case, not to the combined cost of both tests. We have added a clarifying sentence to the Results. [**TBD: add clarifying sentence to Results text**]
+**Response:** This is an important clarification. In the combined scenario, the two tests are deployed to distinct populations: the GUD POC test is used at syndromic GUD presentations and the POC NT diagnostic is used after a treponemal screen-positive result in screening settings. They are not applied sequentially to the same individual. The cost threshold quoted (40–80% of treatment cost) therefore applies per test per use case independently, not to the combined cost of both tests. We have added a clarifying sentence to the Results. ✅
 
 ---
 
