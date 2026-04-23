@@ -42,7 +42,7 @@ We thank Reviewer 1 for this overall assessment and the four major themes raised
 
 **R1.I3.** *Please provide a reference for the statement in the second paragraph "…but specificity of 0%..."? Where does this 0% specificity number come from?*
 
-**Response:** The 0% specificity statement follows directly from the definition of syndromic management: under the guideline, all patients presenting with GUD receive presumptive treatment regardless of syphilis status, so no true negative is excluded. This is a definitional consequence, not an empirical estimate. We have moved the WHO citation to this sentence and added an explicit explanatory clause. ✅
+**Response:** The 0% specificity statement is a definitional consequence of syndromic management among GUD presenters: all individuals presenting with GUD receive presumptive treatment regardless of syphilis status, so no true-negative presenter is spared treatment. We have clarified that this specificity applies within the GUD-presenting population and does not imply population-level specificity of 0%, since most individuals without syphilis never develop GUD and are therefore never unnecessarily treated through this pathway. ✅
 
 **R1.I4.** *There should be a more extensive discussion of the rationale for examining costs of treatment vs. diagnostic test only and not considering downstream health consequences (e.g. congenital syphilis) or transmission/changing the trajectory of the syphilis epidemic in Zimbabwe.*
 
