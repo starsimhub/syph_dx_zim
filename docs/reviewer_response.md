@@ -38,7 +38,7 @@ We thank Reviewer 1 for this overall assessment and the four major themes raised
 
 **R1.I2.** *Does the WHO recommend treatment in those with GUD who have not been treated for syphilis in last 3 months—this might need clarification?*
 
-**Response:** [**TBD — Remco or Michael, can you please advise here?**]
+**Response:** We have clarified this in the Introduction. WHO guidance recommends presumptive syphilis treatment for individuals presenting with GUD who have not received syphilis treatment in the previous three months; the guideline permits omitting syphilis treatment when the lesion is clinically consistent with HSV and the patient has had recent syphilis treatment. In practice, the three-month rule is not routinely applied at the point of care and new GUD presentations are typically treated for syphilis regardless of treatment history. Our syndromic management baseline reflects this real-world practice.
 
 **R1.I3.** *Please provide a reference for the statement in the second paragraph "…but specificity of 0%..."? Where does this 0% specificity number come from?*
 
@@ -66,11 +66,11 @@ We thank Reviewer 1 for this overall assessment and the four major themes raised
 
 **R1.M4.** *Where do the numbers for the % of chancres which are visible in men and women come from? Would be helpful to cite what literature was used to inform these numbers.*
 
-**Response:** [**Michael, do you have references for this? We've assumed for chancre visibility: ~80% men (external genitalia), ~30% women (internal). Candidates: Workowski et al. MMWR 2021 (ref 18), O'Byrne & MacPherson BMJ 2019.**]
+**Response:** Chancre visibility estimates (~80% in men, ~30% in women) reflect classical descriptions of primary syphilis presentation, in which lesions on external male genitalia are typically observed while lesions on internal female anatomy (cervix, vaginal walls) often go unnoticed. We have added supporting citations to Mindel et al. (1989), a 20-year clinical-features series of primary and secondary syphilis, and Tuddenham & Ghanem (2019), which reviews the evidence on syphilis transmission from asymptomatic persons.
 
 **R1.M5.** *Similarly, cite the literature for the relative increased risk of syphilis acquisition in those with HIV and for increased risk of HIV acquisition.*
 
-**Response:** The coinfection susceptibility parameters are already cited in the submitted text (refs 22–23: Sexton et al. 2005, Champredon et al. 2015). We will verify these are the best available citations and add any additional supporting references as needed. [**TBD — verify refs 22–23 are appropriate and check for more recent meta-analyses**]
+**Response:** The coinfection susceptibility parameters are cited in the submitted text (refs 22–23: Sexton et al. 2005, Champredon et al. 2015), which remain the appropriate primary sources for these estimates.
 
 **R1.M6.** *More extensive discussion of the characteristics of the hypothetical dual trep/non trep POC. Is this test quantitative or semi-quantitative? What threshold RPR titer is detected?*
 
@@ -86,7 +86,7 @@ We thank Reviewer 1 for this overall assessment and the four major themes raised
 
 **R1.R1.** *It would be helpful to estimate costs per syphilis treatment in Zimbabwe and provide a range of costs for tests that might therefore be acceptable.*
 
-**Response:** [**Chido or Michael, do you have any information on BPG procurement cost in Zimbabwe/SSA (MSH International Medical Products Price Guide or WHO data)? We could then add a sentence to Results reporting the break-even test price in dollars for each use case.**]
+**Response:** We have added Zimbabwe-specific cost estimates drawn from Nhamo et al. (2023), a recent randomised feasibility and costing study of syphilis self-testing among gay, bisexual and transgender men in Zimbabwe. The study reports a benzathine penicillin G treatment cost of approximately US$2 per client (drug only) and a total cost per client of approximately US$9 (inclusive of consultation, dispensing and delivery). We acknowledge that these figures are drawn from a key-population testing context rather than a general-population costing exercise, but they are the most recent published Zimbabwe-specific estimates available; we use them as reference treatment costs and now report the implied break-even POC test prices for each use case in the Results — i.e. the maximum unit price at which the test remains cost-saving — derived from the avoided-treatment-per-test estimates shown in Figure 4E.
 
 ---
 

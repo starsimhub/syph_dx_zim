@@ -1,9 +1,9 @@
 """
 Slide panel 2: "The Solution" — waterfall showing how new diagnostics remove
-unnecessary treatments, broken out by product and use case.
+unnecessary treatments, broken out by product and use case, with a summary bar.
 
 Single figure (3.83 × 3.83 in). Starts with SOC total, steps down by each
-diagnostic use case, ends at residual.
+diagnostic use case, ends with a summary "All new dx" bar.
 """
 
 import sciris as sc
@@ -73,39 +73,51 @@ def plot():
     ]
 
     drops = [None, drop_gud, drop_plhiv, drop_kp, drop_anc]
-    labels = ['SOC', 'GUD\nPOC test', 'PLHIV\nPOC NT', 'KP\nPOC NT', 'ANC\nPOC NT']
+    labels = ['SOC', 'GUD\nPOC test', 'PLHIV\nPOC NT', 'KP\nPOC NT', 'ANC\nPOC NT', 'All\nnew dx']
 
-    x = np.arange(len(labels))
-    width = 0.58
+    n_waterfall = 5  # SOC + 4 drops
+    n_total = 6      # + summary bar
+    x = np.arange(n_total)
+    width = 0.55
 
     # Colors
     col_unn = '#E8453C'
     col_correct = '#1B9E77'
     col_drop = '#3B82F6'
 
-    # Correct treatment baseline across all bars
-    for xi in x:
+    # --- Waterfall bars (0–4) ---
+
+    # Correct treatment baseline across waterfall bars
+    for xi in x[:n_waterfall]:
         ax.bar(xi, correct, width, color=col_correct, alpha=0.90, zorder=2)
 
     # SOC bar: full unnecessary stack
     ax.bar(x[0], levels[0], width, bottom=correct, color=col_unn, alpha=0.85, zorder=2)
 
     # Drop bars (hanging)
-    for i in range(1, len(x)):
+    for i in range(1, n_waterfall):
         ax.bar(x[i], drops[i], width, bottom=correct + levels[i],
                color=col_drop, alpha=0.80, zorder=2)
 
-    # Remaining unnecessary in final bar
-    ax.bar(x[-1], levels[-1], width, bottom=correct, color=col_unn, alpha=0.85, zorder=2)
-
-    # Connector lines
-    for i in range(len(x) - 1):
+    # Connector lines between waterfall bars
+    for i in range(n_waterfall - 1):
         y_connect = correct + levels[i + 1]
         ax.plot([x[i] + width/2, x[i+1] - width/2], [y_connect, y_connect],
                 color='#999999', linewidth=0.8, linestyle='--', zorder=1)
 
+    # --- Summary bar (5) ---
+    ax.bar(x[-1], both_c, width, color=col_correct, alpha=0.90, zorder=2)
+    ax.bar(x[-1], both_u, width, bottom=both_c, color=col_unn, alpha=0.85, zorder=2)
+
+    # Connector from last waterfall bar to summary
+    y_connect = correct + levels[-1]
+    ax.plot([x[n_waterfall-1] + width/2, x[-1] - width/2], [y_connect, y_connect],
+            color='#999999', linewidth=0.8, linestyle='--', zorder=1)
+
+    # --- Labels ---
+
     # Drop labels inside bars
-    for i in range(1, len(x)):
+    for i in range(1, n_waterfall):
         mid_y = correct + levels[i] + drops[i] / 2
         if drops[i] > 5000:
             ax.text(x[i], mid_y, f'–{drops[i]/1e3:.0f}K',
@@ -126,19 +138,21 @@ def plot():
             ha='center', va='center', fontsize=9, fontweight='bold',
             color='white', zorder=3)
 
-    # Remaining label inside the red area
-    red_mid = correct + levels[-1] / 2
-    ax.text(x[-1], red_mid, f'{levels[-1]/1e3:.0f}K',
+    # Summary bar labels
+    ax.text(x[-1], both_c + both_u + 600, f'{(both_c + both_u)/1e3:.0f}K',
+            ha='center', va='bottom', fontsize=9, fontweight='bold', color='#333333')
+    # Remaining unnecessary inside red
+    ax.text(x[-1], both_c + both_u / 2, f'{both_u/1e3:.0f}K',
             ha='center', va='center', fontsize=9, fontweight='bold',
             color='white', zorder=3)
 
     # Correct treatment label in first bar
     ax.text(x[0], correct / 2, f'{correct/1e3:.0f}K\ncorrectly\ntreated',
-            ha='center', va='center', fontsize=7.5, color='white', fontweight='bold',
+            ha='center', va='center', fontsize=7, color='white', fontweight='bold',
             linespacing=1.15, zorder=3)
 
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=8)
+    ax.set_xticklabels(labels, fontsize=7.5)
     ax.set_ylabel('Treatments per year\n(average over 2026–2035)')
     ax.set_ylim(bottom=0)
     ax.spines['top'].set_visible(False)
@@ -146,12 +160,13 @@ def plot():
     ax.tick_params(axis='x', length=0)
     sc.SIticks(ax, axis='y')
 
+    # Legend
     legend_handles = [
         mpatches.Patch(facecolor=col_correct, alpha=0.90, label='Correctly treated'),
         mpatches.Patch(facecolor=col_unn, alpha=0.85, label='Unnecessary'),
         mpatches.Patch(facecolor=col_drop, alpha=0.80, label='Avoided by new dx'),
     ]
-    ax.legend(handles=legend_handles, loc='upper right', fontsize=7.5,
+    ax.legend(handles=legend_handles, loc='upper right', fontsize=7,
               frameon=False, handlelength=1.2, handletextpad=0.4)
 
     pl.savefig(f'{FIGURES_DIR}/slide_solution.png', dpi=300, facecolor='white', bbox_inches=None)

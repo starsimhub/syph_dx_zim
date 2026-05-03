@@ -1,8 +1,13 @@
 """
-Slide panel 3: "The Value" — unnecessary treatments avoided per test, by use case.
+Slide panel 3: "The Value" — net annual savings from GUD POC test.
 
-Single figure (3.83 × 3.83 in). Bar chart showing that each test avoids 0.4–0.7
-unnecessary treatments, implying cost-savings when the test costs less than treatment.
+Single figure (3.83 × 3.83 in). Shows net annual savings ($) vs test cost ($)
+for the GUD syndromic use case, at different treatment costs.
+
+Economics:
+  SOC:    each presentation → consultation ($C) + 80% get treatment ($T)
+  New dx: each presentation → consultation ($C) + test ($x) + only positives treated ($T)
+  Net savings = avoided_treatments × T - total_presentations × x
 """
 
 import sciris as sc
@@ -15,13 +20,7 @@ RESULTS_DIR = '../results'
 FIGURES_DIR = '.'
 
 PERIOD = (2026, 2035)
-
-USE_CASES = [
-    ('gud_syndromic', 'GUD\nPOC test',   '#E8453C'),
-    ('plhiv_screen',  'PLHIV\nPOC NT',   '#ff7f00'),
-    ('kp_screen',     'KP\nPOC NT',      '#984ea3'),
-    ('anc_screen',    'ANC\nPOC NT',     '#377eb8'),
-]
+CONSULTATION_COST = 2.0  # $ per visit (same under both scenarios, cancels out)
 
 
 def load_scenario(scenario):
@@ -30,60 +29,66 @@ def load_scenario(scenario):
     return sub
 
 
-def get_avoided_per_test():
-    soc_sub  = load_scenario('soc')
-    both_sub = load_scenario('both')
-    results = []
-    for pw, label, color in USE_CASES:
-        soc_u = soc_sub[f'{pw}_unnecessary'].mean()
-        both_u = both_sub[f'{pw}_unnecessary'].mean()
-        soc_t = soc_sub[f'{pw}_treated'].mean()
-        apt = (soc_u - both_u) / soc_t if soc_t > 0 else 0
-        results.append((pw, label, color, apt))
-    return results
-
-
 def plot():
     set_font(size=12)
     fig, ax = pl.subplots(figsize=(3.83, 3.83), facecolor='white')
-    fig.subplots_adjust(left=0.18, right=0.95, top=0.95, bottom=0.18)
+    fig.subplots_adjust(left=0.22, right=0.95, top=0.95, bottom=0.14)
 
-    data = get_avoided_per_test()
+    soc_sub  = load_scenario('soc')
+    both_sub = load_scenario('both')
 
-    x = np.arange(len(data))
-    width = 0.6
-    labels = [d[1] for d in data]
-    colors = [d[2] for d in data]
-    values = [d[3] for d in data]
+    # GUD volumes (annual averages 2026–2035)
+    soc_treated  = soc_sub['gud_syndromic_treated'].mean()
+    both_treated = both_sub['gud_syndromic_treated'].mean()
+    total_presentations = soc_treated / 0.80  # 80% of presentations treated under SOC
+    avoided_treatments = soc_treated - both_treated
 
-    bars = ax.bar(x, values, width, color=colors, alpha=0.85, edgecolor='white', linewidth=0.5)
+    # Test cost range
+    test_costs = np.linspace(0, 5, 200)
 
-    # Value labels above bars
-    for bar, val in zip(bars, values):
-        ax.text(bar.get_x() + bar.get_width()/2, val + 0.02,
-                f'{val:.2f}', ha='center', va='bottom', fontsize=11,
-                fontweight='bold', color='#333333')
+    # Treatment cost scenarios
+    tx_scenarios = [
+        (3,  '-',  2.0, '#1B9E77'),
+        (5,  '--', 2.0, '#E8453C'),
+        (10, ':',  2.0, '#3B82F6'),
+    ]
 
-    # Reference line at 1.0
-    ax.axhline(1.0, color='#999999', linewidth=0.8, linestyle='--', alpha=0.5)
-    ax.text(len(data) - 0.5, 1.02, '1 treatment', ha='right', va='bottom',
-            fontsize=8, color='#999999')
+    for tx_cost, ls, lw, color in tx_scenarios:
+        # Net savings = avoided_treatments × tx_cost - presentations × test_cost
+        net_savings = avoided_treatments * tx_cost - total_presentations * test_costs
+        ax.plot(test_costs, net_savings / 1e3, color=color, linewidth=lw,
+                linestyle=ls, label=f'Treatment = ${tx_cost}')
 
-    # Annotation
-    ax.text(0.5, 0.95, transform=ax.transAxes,
-            s='Cost-saving if test\ncosts less than treatment',
-            fontsize=9, color='#2e7d32', fontweight='bold',
-            ha='center', va='top', linespacing=1.3,
-            bbox=dict(boxstyle='round,pad=0.4', facecolor='#e8f5e9', edgecolor='#c8e6c9',
-                      linewidth=0.8, alpha=0.9))
+        # Break-even marker
+        breakeven = avoided_treatments * tx_cost / total_presentations
+        ax.plot(breakeven, 0, 'o', color=color, markersize=5, zorder=5)
+        ax.annotate(f'${breakeven:.1f}',
+                    xy=(breakeven, 0), xytext=(breakeven, -12),
+                    fontsize=8, fontweight='bold', color=color,
+                    ha='center', va='top')
 
-    ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=9)
-    ax.set_ylabel('Unnecessary treatments\navoided per test', fontsize=10)
-    ax.set_ylim(0, 1.15)
+    # Zero line and shading
+    ax.axhline(0, color='#333333', linewidth=0.8, alpha=0.4)
+    ax.fill_between(test_costs, ax.get_ylim()[0] if ax.get_ylim()[0] < 0 else -200,
+                    0, color='#ffcccc', alpha=0.2, zorder=0)
+    ylims = ax.get_ylim()
+    ax.fill_between(test_costs, 0, ylims[1] if ylims[1] > 0 else 200,
+                    color='#ccffcc', alpha=0.2, zorder=0)
+
+    # Zone labels
+    ax.text(0.3, 0.75, 'Cost-saving', fontsize=10, fontweight='bold',
+            color='#2e7d32', alpha=0.6, transform=ax.transAxes)
+    ax.text(0.55, 0.12, 'Net cost', fontsize=10, fontweight='bold',
+            color='#c62828', alpha=0.6, transform=ax.transAxes)
+
+    ax.set_xlabel('Test cost ($)', fontsize=11)
+    ax.set_ylabel('Net savings per year ($K)\nGUD syndromic pathway', fontsize=10)
+    ax.set_xlim(0, 5)
     ax.spines['top'].set_visible(False)
     ax.spines['right'].set_visible(False)
-    ax.tick_params(axis='x', length=0)
+
+    ax.legend(fontsize=8.5, frameon=False, loc='upper right',
+              handlelength=1.8, handletextpad=0.4)
 
     pl.savefig(f'{FIGURES_DIR}/slide_cost.png', dpi=300, facecolor='white', bbox_inches=None)
     print(f'Saved {FIGURES_DIR}/slide_cost.png')
